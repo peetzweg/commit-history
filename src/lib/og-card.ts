@@ -157,6 +157,9 @@ function frame(visual: OgNode, ...children: Child[]): OgNode {
 			style: {
 				width: 1200,
 				height: 630,
+				// Newer satori (0.64) sizes boxes as content-box: without this the padding
+				// grows the frame past the canvas and pushes the footer and every image out of it.
+				boxSizing: "border-box",
 				display: "flex",
 				flexDirection: "column",
 				backgroundColor: CARD_BG,
@@ -647,12 +650,16 @@ export function contentCard(
 	);
 }
 
-/** Render a card node to a 1200×630 PNG. */
-export async function renderPng(node: OgNode): Promise<Buffer> {
-	const svg = await satori(node as unknown as Parameters<typeof satori>[0], {
+/** Lay a card node out as a 1200×630 SVG (the step satori owns, so it is what tests pin). */
+export function renderSvg(node: OgNode): Promise<string> {
+	return satori(node as unknown as Parameters<typeof satori>[0], {
 		width: 1200,
 		height: 630,
 		fonts: [{ name: "xkcd", data: xkcdFont, weight: 400, style: "normal" }],
 	});
-	return Buffer.from(new Resvg(svg).render().asPng());
+}
+
+/** Render a card node to a 1200×630 PNG. */
+export async function renderPng(node: OgNode): Promise<Buffer> {
+	return Buffer.from(new Resvg(await renderSvg(node)).render().asPng());
 }

@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
+	developerCard,
 	displayNameLines,
 	githubCard,
 	orgCard,
+	renderSvg,
 	trendDataUrl,
 } from "#/lib/og-card";
 
@@ -82,5 +84,27 @@ describe("displayNameLines", () => {
 		expect(displayNameLines("AReallyLongSingleWordName")).toEqual([
 			"AReallyLongSingleWordName",
 		]);
+	});
+});
+
+describe("renderSvg", () => {
+	// A satori upgrade once switched its default to content-box: the frame's padding grew the
+	// card past the canvas and every image (avatar, crown, trend) silently dropped out.
+	it("keeps the frame on the canvas with its images", async () => {
+		const svg = await renderSvg(
+			developerCard({
+				login: "octocat",
+				name: "The Octocat",
+				avatarDataUrl: null,
+				rank: 1,
+				amount: { value: 10, label: "public commits" },
+				trendValues: [1, 2, 3],
+			}),
+		);
+		expect(svg).toMatch(
+			/<mask id="satori_om-id"[^>]*width="1200" height="630"/,
+		);
+		// The trend line and the wordmark's crown.
+		expect(svg.match(/<image /g)?.length).toBe(2);
 	});
 });

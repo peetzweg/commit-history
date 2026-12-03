@@ -93,7 +93,9 @@ const config = defineConfig({
 				})),
 			],
 		}),
-		nitro(),
+		// The server build plugin has no job under vitest, and nitro 3.0 RC's breaks module
+		// loading there: every package import fails with "Cannot find module 'file://…'".
+		!process.env.VITEST && nitro(),
 		viteReact(),
 	],
 });
