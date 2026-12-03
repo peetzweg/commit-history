@@ -43,32 +43,79 @@ const curveSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="560" height="32
 </svg>`;
 const curveDataUrl = `data:image/svg+xml;base64,${Buffer.from(curveSvg).toString("base64")}`;
 
+/** The in-progress month for a trend, already reduced to the shown metric. */
+export interface TrendInProgress {
+	/** Month-to-date count. */
+	actual: number;
+	/** End-of-month projection. */
+	projected: number;
+	/** Fraction of the month elapsed when `actual` was read, 0–1. */
+	elapsed: number;
+}
+
+/**
+ * Narrowest the in-progress month may be drawn. A long history gives each month ~3px of the
+ * 560px trend, which would hide the projection, so the card stretches the last slot (the page's
+ * chart keeps a strict time axis; a thumbnail favors legibility).
+ */
+const MIN_IN_PROGRESS_WIDTH = 40;
+
 /**
  * A deliberately minimal cumulative trend for the entity cards: one recognizable line, with no
  * axes, labels, or dots competing with the identity and rank. Values are per-window counts.
+ * With `inProgress`, the current month continues it like the profile chart does: dashed to the
+ * month-to-date value, then fainter to the projected month end.
  */
-export function trendDataUrl(values: readonly number[]): string {
+export function trendDataUrl(
+	values: readonly number[],
+	inProgress: TrendInProgress | null = null,
+): string {
 	if (values.length === 0) values = [0, 0];
 	let running = 0;
 	const cumulative = values.map((value) => (running += Math.max(0, value)));
-	const max = Math.max(...cumulative, 1);
+	const last = cumulative[cumulative.length - 1];
+	const ip = inProgress
+		? {
+				actual: last + Math.max(0, inProgress.actual),
+				projected: last + Math.max(0, inProgress.projected, inProgress.actual),
+				elapsed: Math.min(1, Math.max(0, inProgress.elapsed)),
+			}
+		: null;
+	const max = Math.max(last, ip?.projected ?? 0, 1);
 	const width = 560;
 	const height = 320;
 	const inset = 8;
+	const span = width - inset * 2;
+	// Horizontal room for the completed months; the in-progress month gets the rest.
+	const ipWidth = ip
+		? Math.max(MIN_IN_PROGRESS_WIDTH, span / cumulative.length)
+		: 0;
+	const historySpan = span - ipWidth;
 	const x = (i: number) =>
 		inset +
 		(cumulative.length === 1
-			? (width - inset * 2) / 2
-			: (i / (cumulative.length - 1)) * (width - inset * 2));
+			? ip
+				? 0
+				: span / 2
+			: (i / (cumulative.length - 1)) * historySpan);
 	const y = (value: number) =>
 		height - inset - (value / max) * (height - inset * 2);
+	const point = (px: number, value: number) =>
+		`${px.toFixed(1)},${y(value).toFixed(1)}`;
 	const line = cumulative
-		.map(
-			(value, i) =>
-				`${i === 0 ? "M" : "L"}${x(i).toFixed(1)},${y(value).toFixed(1)}`,
-		)
+		.map((value, i) => `${i === 0 ? "M" : "L"}${point(x(i), value)}`)
 		.join(" ");
-	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><path d="${line}" fill="none" stroke="${ACCENT}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+	let projection = "";
+	if (ip) {
+		const startX = x(cumulative.length - 1);
+		const nowX = startX + ip.elapsed * ipWidth;
+		const endX = startX + ipWidth;
+		projection =
+			`<path d="M${point(startX, last)} L${point(nowX, ip.actual)}" fill="none" stroke="${ACCENT}" stroke-width="4" stroke-dasharray="9 7" stroke-linecap="round"/>` +
+			`<path d="M${point(nowX, ip.actual)} L${point(endX, ip.projected)}" fill="none" stroke="${ACCENT}" stroke-opacity="0.45" stroke-width="3.5" stroke-dasharray="3 7" stroke-linecap="round"/>` +
+			`<circle cx="${nowX.toFixed(1)}" cy="${y(ip.actual).toFixed(1)}" r="5.5" fill="${CARD_BG}" stroke="${ACCENT}" stroke-width="3"/>`;
+	}
+	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><path d="${line}" fill="none" stroke="${ACCENT}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>${projection}</svg>`;
 	return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
 }
 
@@ -173,9 +220,12 @@ function frame(visual: OgNode, ...children: Child[]): OgNode {
 	);
 }
 
-function trendVisual(values: readonly number[]): OgNode {
+function trendVisual(
+	values: readonly number[],
+	inProgress: TrendInProgress | null = null,
+): OgNode {
 	return el("img", {
-		src: trendDataUrl(values),
+		src: trendDataUrl(values, inProgress),
 		width: 560,
 		height: 320,
 		style: { position: "absolute", right: 48, bottom: 40 },
@@ -404,6 +454,8 @@ export interface DeveloperCardInput {
 	amount: { value: number; label: string } | null;
 	/** Per-month counts for the selected profile metric. */
 	trendValues: readonly number[];
+	/** The current month so far and its projection, drawn past the completed months. */
+	inProgress?: TrendInProgress | null;
 }
 
 export function developerCard(input: DeveloperCardInput): OgNode {
@@ -414,7 +466,7 @@ export function developerCard(input: DeveloperCardInput): OgNode {
 		input.avatarDataUrl,
 		input.rank,
 		input.amount,
-		trendVisual(input.trendValues),
+		trendVisual(input.trendValues, input.inProgress),
 	);
 }
 
@@ -650,6 +702,24 @@ export function contentCard(
 	);
 }
 
+/**
+ * Cache policy for the dynamic cards. Browsers keep a card for an hour; the Cloudflare edge for a
+ * day, then serves the stale copy for up to a week while it re-renders in the background. A day
+ * matches how fast the card's data moves: month-to-date counts are re-read at most every 12h
+ * (CURRENT_MONTH_STALE_MS) and ranks shift slowly. Unfurlers (X, Slack) keep their own copy for
+ * days regardless, so a longer edge TTL would only make the projection staler, not save renders.
+ * Cloudflare caches these extensionless paths only because a Cache Rule makes /og/* eligible;
+ * the TTLs themselves come from this header.
+ */
+export const OG_CACHE_CONTROL =
+	"public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800";
+
+/**
+ * Where a card with nothing to draw redirects: the static site card. Absolute and on the canonical
+ * origin, since `request.url` reads as http:// behind the proxy and cost scrapers an extra hop.
+ */
+export const OG_FALLBACK_LOCATION = "https://commit-history.com/og.png";
+
 /** Lay a card node out as a 1200×630 SVG (the step satori owns, so it is what tests pin). */
 export function renderSvg(node: OgNode): Promise<string> {
 	return satori(node as unknown as Parameters<typeof satori>[0], {
@@ -661,5 +731,11 @@ export function renderSvg(node: OgNode): Promise<string> {
 
 /** Render a card node to a 1200×630 PNG. */
 export async function renderPng(node: OgNode): Promise<Buffer> {
-	return Buffer.from(new Resvg(await renderSvg(node)).render().asPng());
+	// satori already turned all text into paths, so resvg needs no fonts: skipping the system
+	// font scan saves ~1s on the first render after a cold start.
+	return Buffer.from(
+		new Resvg(await renderSvg(node), { font: { loadSystemFonts: false } })
+			.render()
+			.asPng(),
+	);
 }

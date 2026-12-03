@@ -1,40 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import type { ChartMode } from "#/components/CommitChart";
+import { type ChartMode, metricDelta } from "#/components/CommitChart";
 import { lookupUsers } from "#/lib/commit-history";
 import { METRIC_NOUN, METRIC_TOTAL } from "#/lib/metrics";
-import { developerCard, orgCard, renderPng } from "#/lib/og-card";
+import {
+	developerCard,
+	OG_CACHE_CONTROL,
+	OG_FALLBACK_LOCATION,
+	orgCard,
+	renderPng,
+} from "#/lib/og-card";
 import { orgRankFor, resolveOrg } from "#/lib/org";
-
-function metricValues(
-	history: Parameters<typeof METRIC_TOTAL.public>[0],
-	metric: ChartMode,
-) {
-	return history.points.map((point) => {
-		switch (metric) {
-			case "private":
-				return point.restricted;
-			case "prs":
-				return point.pullRequests;
-			case "issues":
-				return point.issues;
-			case "reviews":
-				return point.reviews;
-			case "repos":
-				return point.repos;
-			case "total":
-				return (
-					point.commits +
-					point.restricted +
-					point.issues +
-					point.pullRequests +
-					point.reviews +
-					point.repos
-				);
-			default:
-				return point.commits;
-		}
-	});
-}
 
 /**
  * Dynamic Open Graph card for a developer or an organization:
@@ -42,8 +17,8 @@ function metricValues(
  *   /og/org/<login>    → avatar, name, place on the organization leaderboard
  *
  * A pure server route (`server.handlers.GET`) that renders a 1200×630 PNG with satori + resvg
- * (see lib/og-card). Referenced from the `og:image` of the /$user route's head(). Same
- * Netlify durable-CDN caching as /embed so crawler traffic doesn't re-invoke the function.
+ * (see lib/og-card). Referenced from the `og:image` of the /$user route's head(). Cached at the
+ * Cloudflare edge (see OG_CACHE_CONTROL) so crawler traffic doesn't re-render the card.
  *
  * For a not-yet-built / errored / unknown login there is no card to draw, so we redirect to the
  * static site card — with a short cache, because "building" is a transient state that resolves
@@ -74,22 +49,17 @@ const PNG_HEADERS = {
 	// Share-card image, not a page — keep it (and its ?metric= variants) out of the search
 	// index so it never competes with the /$user profile page.
 	"x-robots-tag": "noindex",
-	"cache-control": "public, max-age=3600, s-maxage=3600",
-	// `durable` = one shared cache entry across all Netlify edge nodes (see /embed), so scraper
-	// traffic stops re-invoking the render function. Netlify-only; other CDNs ignore it.
-	"netlify-cdn-cache-control":
-		"public, durable, s-maxage=3600, stale-while-revalidate=86400",
+	"cache-control": OG_CACHE_CONTROL,
 };
 
 /** No card to draw (building / errored / unknown) → the static site card, cached briefly. */
-function fallback(request: Request): Response {
+function fallback(): Response {
 	return new Response(null, {
 		status: 302,
 		headers: {
-			location: new URL("/og.png", request.url).toString(),
+			location: OG_FALLBACK_LOCATION,
 			"x-robots-tag": "noindex",
 			"cache-control": "public, max-age=60",
-			"netlify-cdn-cache-control": "public, durable, s-maxage=60",
 		},
 	});
 }
@@ -102,7 +72,7 @@ export const Route = createFileRoute("/og/$kind/$login")({
 				try {
 					if (kind === "org") {
 						const { org, members } = await resolveOrg(login);
-						if (!org) return fallback(request);
+						if (!org) return fallback();
 						const [place, avatarDataUrl, memberAvatarDataUrls] =
 							await Promise.all([
 								orgRankFor(org.totalCommits).catch(() => null),
@@ -129,7 +99,7 @@ export const Route = createFileRoute("/og/$kind/$login")({
 
 					if (kind === "user") {
 						const [result] = await lookupUsers([login]);
-						if (!result?.history) return fallback(request);
+						if (!result?.history) return fallback();
 						const { user } = result.history;
 						const { history, ranks } = result;
 						const avatarDataUrl = await fetchAvatar(user.avatarUrl);
@@ -157,15 +127,27 @@ export const Route = createFileRoute("/og/$kind/$login")({
 									amountValue > 0
 										? { value: amountValue, label: METRIC_NOUN[metric] }
 										: null,
-								trendValues: metricValues(history, metric),
+								trendValues: history.points.map((point) =>
+									metricDelta(point, metric),
+								),
+								inProgress: history.inProgress
+									? {
+											actual: metricDelta(history.inProgress.actual, metric),
+											projected: metricDelta(
+												history.inProgress.projected,
+												metric,
+											),
+											elapsed: history.inProgress.elapsed,
+										}
+									: null,
 							}),
 						);
 						return new Response(new Uint8Array(png), { headers: PNG_HEADERS });
 					}
 
-					return fallback(request);
+					return fallback();
 				} catch {
-					return fallback(request);
+					return fallback();
 				}
 			},
 		},
