@@ -5,14 +5,17 @@ import {
 	queryGithubHistory,
 } from "#/lib/github-history";
 import { METRIC_NOUN } from "#/lib/metrics";
-import { githubCard, renderPng } from "#/lib/og-card";
+import {
+	githubCard,
+	OG_CACHE_CONTROL,
+	OG_FALLBACK_LOCATION,
+	renderPng,
+} from "#/lib/og-card";
 
 const PNG_HEADERS = {
 	"content-type": "image/png",
 	"x-robots-tag": "noindex",
-	"cache-control": "public, max-age=3600, s-maxage=3600",
-	"netlify-cdn-cache-control":
-		"public, durable, s-maxage=3600, stale-while-revalidate=86400",
+	"cache-control": OG_CACHE_CONTROL,
 };
 
 const METRICS: readonly ChartMode[] = [
@@ -40,7 +43,7 @@ export const Route = createFileRoute("/og/github")({
 				if (!isGithubHistoryEnabled()) {
 					return new Response(null, {
 						status: 302,
-						headers: { location: new URL("/og.png", request.url).toString() },
+						headers: { location: OG_FALLBACK_LOCATION },
 					});
 				}
 				const metric = metricFrom(request);
@@ -58,7 +61,11 @@ export const Route = createFileRoute("/og/github")({
 					);
 					return new Response(new Uint8Array(png), { headers: PNG_HEADERS });
 				} catch {
-					return new Response(null, { status: 503, headers: PNG_HEADERS });
+					// Never cache a failed render at the edge.
+					return new Response(null, {
+						status: 503,
+						headers: { "cache-control": "no-store" },
+					});
 				}
 			},
 		},

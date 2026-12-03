@@ -108,3 +108,41 @@ describe("renderSvg", () => {
 		expect(svg.match(/<image /g)?.length).toBe(2);
 	});
 });
+
+describe("trendDataUrl with an in-progress month", () => {
+	function svgWith(
+		values: readonly number[],
+		inProgress: Parameters<typeof trendDataUrl>[1],
+	) {
+		return Buffer.from(
+			trendDataUrl(values, inProgress).split(",")[1],
+			"base64",
+		).toString("utf8");
+	}
+
+	it("continues the line dashed to month-to-date, then fainter to the projection", () => {
+		// 20 months of 1 → history ends at 20; the scale tops out at the projection (20 + 20).
+		const image = svgWith(Array(20).fill(1), {
+			actual: 5,
+			projected: 20,
+			elapsed: 0.5,
+		});
+		expect(image).toContain('stroke-dasharray="9 7"');
+		expect(image).toContain('stroke-opacity="0.45"');
+		// History spans 8..512; the month-to-date marker sits halfway into the 40px slot after it.
+		expect(image).toMatch(/<circle cx="532.0" cy="122.0"/);
+		// The projection ends at the right edge, at the top of the scale.
+		expect(image).toContain("L552.0,8.0");
+	});
+
+	it("never projects below what is already in", () => {
+		const image = svgWith([10], { actual: 8, projected: 3, elapsed: 0.9 });
+		expect(image).toContain("L552.0,8.0");
+	});
+
+	it("draws no projection without an in-progress month", () => {
+		const image = svgWith([10, 10], null);
+		expect(image).not.toContain("stroke-dasharray");
+		expect(image).not.toContain("<circle");
+	});
+});
