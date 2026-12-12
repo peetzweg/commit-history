@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { metricDelta } from "#/components/CommitChart";
 import type { CommitPoint } from "#/lib/github";
 
 /** One calendar month's activity across every tracked GitHub user. */
@@ -24,13 +25,15 @@ export interface GithubActivitySnapshot {
 	/** Active (not suspended), fully built user profiles at snapshot time. */
 	trackedUsers: number;
 	/** Every stored month before the snapshot month, oldest first, including partial ones. */
-	months: GithubMonth[];
-	/**
-	 * How many tracked users have final numbers for each recent month (keyed YYYY-MM-01). A user is
-	 * final through month M once any month ≥ M was re-read after it closed; earlier months are
-	 * settled. Months older than this window are treated as complete.
-	 */
-	upToDate: Record<string, number>;
+	months: GithubSnapshotMonth[];
+}
+
+/** A month's sums plus how many of the users who should have it have final numbers for it. */
+export interface GithubSnapshotMonth extends GithubMonth {
+	/** Users with a row for this month read after it closed (or settled legacy rows). */
+	finalUsers: number;
+	/** Tracked users whose GitHub account existed by the end of this month. */
+	expectedUsers: number;
 }
 
 export interface MonthCoverage {
@@ -83,33 +86,32 @@ export function cumulativeGithubPoints(months: GithubMonth[]): CommitPoint[] {
 	});
 }
 
-/** Shapes a snapshot for the charts: plot complete months, report coverage for the rest. */
+/** Share of the users who should have this month whose numbers for it are final. */
+function shareOf(m: GithubSnapshotMonth): number {
+	return m.expectedUsers > 0 ? Math.min(1, m.finalUsers / m.expectedUsers) : 0;
+}
+
+/**
+ * Shapes a snapshot for the charts. The plotted range is the longest run of months from the start
+ * that all meet `minShare`: a gap stops the chart there rather than hiding inside it, and a month
+ * nobody measured counts as 0, never as complete.
+ */
 export function summarizeGithubActivity(
 	snapshot: GithubActivitySnapshot,
 	minShare = COMPLETE_SHARE,
 ): GithubHistory {
-	const share = (month: string) => {
-		const accounts = snapshot.upToDate[month];
-		if (accounts == null || snapshot.trackedUsers === 0) return 1;
-		return accounts / snapshot.trackedUsers;
-	};
-	let cut = -1;
-	for (let i = snapshot.months.length - 1; i >= 0; i--) {
-		if (share(snapshot.months[i].date) >= minShare) {
-			cut = i;
-			break;
-		}
-	}
-	const complete = snapshot.months.slice(0, cut + 1);
-	const completeThrough = complete.at(-1)?.date ?? null;
+	const { months } = snapshot;
+	let cut = 0;
+	while (cut < months.length && shareOf(months[cut]) >= minShare) cut++;
+	const complete = months.slice(0, cut);
 	return {
 		points: cumulativeGithubPoints(complete),
 		trackedUsers: snapshot.trackedUsers,
 		snapshotAt: snapshot.generatedAt.slice(0, 10),
-		completeThrough,
-		coverage: snapshot.months
-			.slice(Math.max(cut, 0))
-			.map((m) => ({ month: m.date, share: share(m.date) })),
+		completeThrough: complete.at(-1)?.date ?? null,
+		coverage: months
+			.slice(Math.max(cut - 1, 0))
+			.map((m) => ({ month: m.date, share: shareOf(m) })),
 	};
 }
 
@@ -133,17 +135,7 @@ export const getGithubHistory = createServerFn({ method: "GET" }).handler(
 export const getGithubTotal = createServerFn({ method: "GET" }).handler(
 	async (): Promise<{ total: number }> => {
 		const { points } = await readGithubHistory();
-		const total = points.reduce(
-			(sum, p) =>
-				sum +
-				p.commits +
-				p.restricted +
-				p.issues +
-				p.pullRequests +
-				p.reviews +
-				p.repos,
-			0,
-		);
+		const total = points.reduce((sum, p) => sum + metricDelta(p, "total"), 0);
 		return { total };
 	},
 );

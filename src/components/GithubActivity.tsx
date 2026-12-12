@@ -71,7 +71,8 @@ export function GithubActivityChart({
 
 /**
  * How up to date the aggregate is. Recent months are only final for developers we've re-read
- * since the month closed, so each one gets a bar; a month joins the chart at COMPLETE_SHARE.
+ * since the month closed, so each one gets a bar; the charts stop before the first month under
+ * COMPLETE_SHARE.
  */
 export function DataFreshness({ history }: { history: GithubHistory }) {
 	if (!history.completeThrough) return null;
@@ -123,9 +124,10 @@ export function DataFreshness({ history }: { history: GithubHistory }) {
 				})}
 			</ul>
 			<p className="mt-3">
-				Share of developers whose numbers for that month are final. Newer months
-				fill in as profiles are re-read from GitHub, and join the chart at{" "}
-				{threshold}%.
+				Share of developers (with an account by then) whose numbers for that
+				month are final. Newer months fill in as profiles are re-read from
+				GitHub. The charts run up to the last month where every month so far is
+				at {threshold}% or more.
 			</p>
 		</div>
 	);

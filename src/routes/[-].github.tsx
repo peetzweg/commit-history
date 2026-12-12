@@ -153,7 +153,7 @@ function GithubActivity() {
 						<Stat label={METRIC_LABEL[mode]} value={total.toLocaleString()} />
 						<Stat
 							label="Busiest month"
-							value={`${new Date(busiest.date).toLocaleDateString("en-US", { month: "short", year: "numeric" })} (+${metricDelta(busiest, mode).toLocaleString()})`}
+							value={`${new Date(busiest.date).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })} (+${metricDelta(busiest, mode).toLocaleString()})`}
 						/>
 					</div>
 					<motion.div
