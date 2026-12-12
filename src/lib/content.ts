@@ -35,6 +35,11 @@ export interface ArticleFrontmatter {
 	 * `<Person>` blocks in the body (same order); each `login` links to that profile on-site.
 	 */
 	people?: { login: string; name: string }[];
+	/**
+	 * Data the post's MDX components read. `github-activity` loads the site-wide aggregate for
+	 * `<GithubActivityChart>`, and the post's "Updated" date follows that snapshot.
+	 */
+	dataset?: "github-activity";
 }
 
 type MDXContent = ComponentType<{ components?: MDXComponents }>;

@@ -3,7 +3,6 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { BadgeCheck } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { metricDelta } from "#/components/CommitChart";
 import { ExplainerLink } from "#/components/ExplainerLink";
 import { LeaderboardRow } from "#/components/LeaderboardRow";
 import { SponsorRow } from "#/components/SponsorRow";
@@ -16,7 +15,7 @@ import {
 	type LeaderMode,
 	type RecentEntry,
 } from "#/lib/commit-history";
-import { getGithubHistory } from "#/lib/github-history";
+import { getGithubTotal } from "#/lib/github-history";
 import {
 	LEADERBOARD_HEADING,
 	LEADERBOARD_SUBTITLE,
@@ -109,13 +108,13 @@ export const Route = createFileRoute("/")({
 				getOrgLeaderboard({
 					data: { offset: 0, limit: ORG_PAGE_SIZE },
 				}),
-				getGithubHistory(),
+				getGithubTotal(),
 			]);
 			return { recent, leaderboard: [] as LeaderEntry[], orgs, github };
 		}
 		const [start, github] = await Promise.all([
 			getStartPageData(),
-			getGithubHistory(),
+			getGithubTotal(),
 		]);
 		return { ...start, orgs: [] as OrgLeaderEntry[], github };
 	},
@@ -211,18 +210,16 @@ function Home() {
 function GithubTotal({
 	history,
 }: {
-	history: Awaited<ReturnType<typeof getGithubHistory>>;
+	history: Awaited<ReturnType<typeof getGithubTotal>>;
 }) {
-	if (!history.enabled) return null;
-	const months = history.points.map((point) => metricDelta(point, "total"));
-	const total = months.reduce((sum, value) => sum + value, 0);
-	if (history.points.length === 0) return null;
+	const { total } = history;
+	if (total === 0) return null;
 	return (
 		<p className="mt-2 text-center text-sm text-muted-foreground">
 			Tracked GitHub activity totals{" "}
 			<Link
-				to="/-/github"
-				search={{ metric: "total" }}
+				to="/-/$slug"
+				params={{ slug: "github-activity-over-time" }}
 				className="accent-text font-medium hover:underline"
 			>
 				{total.toLocaleString()} contributions

@@ -1,0 +1,2090 @@
+{
+	"generatedAt": "2026-12-12T18:07:31.968Z",
+	"trackedUsers": 348066,
+	"months": [
+		{
+			"date": "2007-10-01",
+			"commits": 66,
+			"restricted": 0,
+			"issues": 0,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 1
+		},
+		{
+			"date": "2007-11-01",
+			"commits": 170,
+			"restricted": 0,
+			"issues": 0,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 0
+		},
+		{
+			"date": "2007-12-01",
+			"commits": 17,
+			"restricted": 0,
+			"issues": 0,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 0
+		},
+		{
+			"date": "2008-01-01",
+			"commits": 986,
+			"restricted": 471,
+			"issues": 0,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 50
+		},
+		{
+			"date": "2008-02-01",
+			"commits": 3507,
+			"restricted": 2256,
+			"issues": 2,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 174
+		},
+		{
+			"date": "2008-03-01",
+			"commits": 6220,
+			"restricted": 3298,
+			"issues": 8,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 384
+		},
+		{
+			"date": "2008-04-01",
+			"commits": 9762,
+			"restricted": 5591,
+			"issues": 0,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 581
+		},
+		{
+			"date": "2008-05-01",
+			"commits": 14841,
+			"restricted": 4772,
+			"issues": 2,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 619
+		},
+		{
+			"date": "2008-06-01",
+			"commits": 17863,
+			"restricted": 5830,
+			"issues": 0,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 686
+		},
+		{
+			"date": "2008-07-01",
+			"commits": 19489,
+			"restricted": 7015,
+			"issues": 0,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 772
+		},
+		{
+			"date": "2008-08-01",
+			"commits": 22724,
+			"restricted": 9416,
+			"issues": 0,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 890
+		},
+		{
+			"date": "2008-09-01",
+			"commits": 25160,
+			"restricted": 11352,
+			"issues": 0,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 972
+		},
+		{
+			"date": "2008-10-01",
+			"commits": 30769,
+			"restricted": 11424,
+			"issues": 26,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 1094
+		},
+		{
+			"date": "2008-11-01",
+			"commits": 31330,
+			"restricted": 10876,
+			"issues": 14,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 1320
+		},
+		{
+			"date": "2008-12-01",
+			"commits": 36794,
+			"restricted": 10382,
+			"issues": 19,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 1711
+		},
+		{
+			"date": "2009-01-01",
+			"commits": 47550,
+			"restricted": 14800,
+			"issues": 44,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 1900
+		},
+		{
+			"date": "2009-02-01",
+			"commits": 53066,
+			"restricted": 22432,
+			"issues": 43,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 1991
+		},
+		{
+			"date": "2009-03-01",
+			"commits": 61077,
+			"restricted": 21804,
+			"issues": 59,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 2291
+		},
+		{
+			"date": "2009-04-01",
+			"commits": 65223,
+			"restricted": 20685,
+			"issues": 1427,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 2344
+		},
+		{
+			"date": "2009-05-01",
+			"commits": 68992,
+			"restricted": 21888,
+			"issues": 1676,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 2461
+		},
+		{
+			"date": "2009-06-01",
+			"commits": 64486,
+			"restricted": 26772,
+			"issues": 1779,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 2094
+		},
+		{
+			"date": "2009-07-01",
+			"commits": 71963,
+			"restricted": 24060,
+			"issues": 1536,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 2394
+		},
+		{
+			"date": "2009-08-01",
+			"commits": 81634,
+			"restricted": 27861,
+			"issues": 1491,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 2571
+		},
+		{
+			"date": "2009-09-01",
+			"commits": 87939,
+			"restricted": 28047,
+			"issues": 1429,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 2527
+		},
+		{
+			"date": "2009-10-01",
+			"commits": 94730,
+			"restricted": 29616,
+			"issues": 1921,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 2924
+		},
+		{
+			"date": "2009-11-01",
+			"commits": 103262,
+			"restricted": 33526,
+			"issues": 2081,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 3046
+		},
+		{
+			"date": "2009-12-01",
+			"commits": 99050,
+			"restricted": 31375,
+			"issues": 2450,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 3168
+		},
+		{
+			"date": "2010-01-01",
+			"commits": 112510,
+			"restricted": 38284,
+			"issues": 2809,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 3690
+		},
+		{
+			"date": "2010-02-01",
+			"commits": 115612,
+			"restricted": 38359,
+			"issues": 2842,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 3640
+		},
+		{
+			"date": "2010-03-01",
+			"commits": 133334,
+			"restricted": 47233,
+			"issues": 3239,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 4261
+		},
+		{
+			"date": "2010-04-01",
+			"commits": 135036,
+			"restricted": 47110,
+			"issues": 4074,
+			"pullRequests": 0,
+			"reviews": 0,
+			"repos": 4262
+		},
+		{
+			"date": "2010-05-01",
+			"commits": 148250,
+			"restricted": 51924,
+			"issues": 5158,
+			"pullRequests": 1,
+			"reviews": 0,
+			"repos": 4141
+		},
+		{
+			"date": "2010-06-01",
+			"commits": 145280,
+			"restricted": 50495,
+			"issues": 4658,
+			"pullRequests": 25,
+			"reviews": 0,
+			"repos": 4097
+		},
+		{
+			"date": "2010-07-01",
+			"commits": 154426,
+			"restricted": 56257,
+			"issues": 5542,
+			"pullRequests": 3,
+			"reviews": 0,
+			"repos": 4392
+		},
+		{
+			"date": "2010-08-01",
+			"commits": 178115,
+			"restricted": 59762,
+			"issues": 4441,
+			"pullRequests": 68,
+			"reviews": 0,
+			"repos": 4838
+		},
+		{
+			"date": "2010-09-01",
+			"commits": 182686,
+			"restricted": 59658,
+			"issues": 4440,
+			"pullRequests": 2481,
+			"reviews": 0,
+			"repos": 5364
+		},
+		{
+			"date": "2010-10-01",
+			"commits": 199831,
+			"restricted": 68751,
+			"issues": 5312,
+			"pullRequests": 2780,
+			"reviews": 0,
+			"repos": 6095
+		},
+		{
+			"date": "2010-11-01",
+			"commits": 209622,
+			"restricted": 73347,
+			"issues": 5127,
+			"pullRequests": 2971,
+			"reviews": 0,
+			"repos": 6105
+		},
+		{
+			"date": "2010-12-01",
+			"commits": 206098,
+			"restricted": 75281,
+			"issues": 4575,
+			"pullRequests": 2913,
+			"reviews": 0,
+			"repos": 5960
+		},
+		{
+			"date": "2011-01-01",
+			"commits": 244071,
+			"restricted": 94731,
+			"issues": 6283,
+			"pullRequests": 3420,
+			"reviews": 0,
+			"repos": 6915
+		},
+		{
+			"date": "2011-02-01",
+			"commits": 249315,
+			"restricted": 93222,
+			"issues": 6643,
+			"pullRequests": 3885,
+			"reviews": 0,
+			"repos": 7333
+		},
+		{
+			"date": "2011-03-01",
+			"commits": 294372,
+			"restricted": 105537,
+			"issues": 7842,
+			"pullRequests": 4635,
+			"reviews": 0,
+			"repos": 8715
+		},
+		{
+			"date": "2011-04-01",
+			"commits": 278665,
+			"restricted": 105344,
+			"issues": 9027,
+			"pullRequests": 5036,
+			"reviews": 0,
+			"repos": 8892
+		},
+		{
+			"date": "2011-05-01",
+			"commits": 300017,
+			"restricted": 110849,
+			"issues": 12117,
+			"pullRequests": 6147,
+			"reviews": 0,
+			"repos": 9773
+		},
+		{
+			"date": "2011-06-01",
+			"commits": 298071,
+			"restricted": 117095,
+			"issues": 10728,
+			"pullRequests": 6425,
+			"reviews": 0,
+			"repos": 9916
+		},
+		{
+			"date": "2011-07-01",
+			"commits": 308852,
+			"restricted": 119539,
+			"issues": 11667,
+			"pullRequests": 6801,
+			"reviews": 0,
+			"repos": 9845
+		},
+		{
+			"date": "2011-08-01",
+			"commits": 349776,
+			"restricted": 145069,
+			"issues": 13118,
+			"pullRequests": 7895,
+			"reviews": 0,
+			"repos": 11203
+		},
+		{
+			"date": "2011-09-01",
+			"commits": 378767,
+			"restricted": 154782,
+			"issues": 13548,
+			"pullRequests": 8670,
+			"reviews": 0,
+			"repos": 12109
+		},
+		{
+			"date": "2011-10-01",
+			"commits": 360907,
+			"restricted": 165093,
+			"issues": 14685,
+			"pullRequests": 9839,
+			"reviews": 0,
+			"repos": 11993
+		},
+		{
+			"date": "2011-11-01",
+			"commits": 383540,
+			"restricted": 171034,
+			"issues": 13957,
+			"pullRequests": 9381,
+			"reviews": 0,
+			"repos": 12665
+		},
+		{
+			"date": "2011-12-01",
+			"commits": 375596,
+			"restricted": 161952,
+			"issues": 14002,
+			"pullRequests": 10132,
+			"reviews": 0,
+			"repos": 12755
+		},
+		{
+			"date": "2012-01-01",
+			"commits": 434104,
+			"restricted": 200501,
+			"issues": 16899,
+			"pullRequests": 11657,
+			"reviews": 0,
+			"repos": 14733
+		},
+		{
+			"date": "2012-02-01",
+			"commits": 459510,
+			"restricted": 223058,
+			"issues": 18627,
+			"pullRequests": 12652,
+			"reviews": 0,
+			"repos": 15948
+		},
+		{
+			"date": "2012-03-01",
+			"commits": 504332,
+			"restricted": 235436,
+			"issues": 19377,
+			"pullRequests": 14261,
+			"reviews": 0,
+			"repos": 18318
+		},
+		{
+			"date": "2012-04-01",
+			"commits": 494874,
+			"restricted": 245773,
+			"issues": 20477,
+			"pullRequests": 14031,
+			"reviews": 0,
+			"repos": 17718
+		},
+		{
+			"date": "2012-05-01",
+			"commits": 529064,
+			"restricted": 269917,
+			"issues": 20062,
+			"pullRequests": 15425,
+			"reviews": 0,
+			"repos": 18646
+		},
+		{
+			"date": "2012-06-01",
+			"commits": 490859,
+			"restricted": 243575,
+			"issues": 20014,
+			"pullRequests": 14822,
+			"reviews": 0,
+			"repos": 18307
+		},
+		{
+			"date": "2012-07-01",
+			"commits": 555651,
+			"restricted": 267776,
+			"issues": 22987,
+			"pullRequests": 16382,
+			"reviews": 0,
+			"repos": 19542
+		},
+		{
+			"date": "2012-08-01",
+			"commits": 542729,
+			"restricted": 300865,
+			"issues": 22692,
+			"pullRequests": 16893,
+			"reviews": 0,
+			"repos": 20524
+		},
+		{
+			"date": "2012-09-01",
+			"commits": 549881,
+			"restricted": 295809,
+			"issues": 24274,
+			"pullRequests": 16881,
+			"reviews": 0,
+			"repos": 20425
+		},
+		{
+			"date": "2012-10-01",
+			"commits": 606004,
+			"restricted": 345745,
+			"issues": 26643,
+			"pullRequests": 19654,
+			"reviews": 0,
+			"repos": 22900
+		},
+		{
+			"date": "2012-11-01",
+			"commits": 592535,
+			"restricted": 345177,
+			"issues": 25725,
+			"pullRequests": 20239,
+			"reviews": 0,
+			"repos": 22914
+		},
+		{
+			"date": "2012-12-01",
+			"commits": 596826,
+			"restricted": 306683,
+			"issues": 25485,
+			"pullRequests": 19759,
+			"reviews": 0,
+			"repos": 22409
+		},
+		{
+			"date": "2013-01-01",
+			"commits": 755584,
+			"restricted": 407100,
+			"issues": 35954,
+			"pullRequests": 26631,
+			"reviews": 0,
+			"repos": 27319
+		},
+		{
+			"date": "2013-02-01",
+			"commits": 708210,
+			"restricted": 406127,
+			"issues": 33769,
+			"pullRequests": 26768,
+			"reviews": 0,
+			"repos": 26395
+		},
+		{
+			"date": "2013-03-01",
+			"commits": 817170,
+			"restricted": 448595,
+			"issues": 37064,
+			"pullRequests": 30673,
+			"reviews": 0,
+			"repos": 30990
+		},
+		{
+			"date": "2013-04-01",
+			"commits": 795710,
+			"restricted": 441751,
+			"issues": 42055,
+			"pullRequests": 31317,
+			"reviews": 0,
+			"repos": 30755
+		},
+		{
+			"date": "2013-05-01",
+			"commits": 806855,
+			"restricted": 454741,
+			"issues": 39789,
+			"pullRequests": 33095,
+			"reviews": 0,
+			"repos": 30275
+		},
+		{
+			"date": "2013-06-01",
+			"commits": 768507,
+			"restricted": 449171,
+			"issues": 37060,
+			"pullRequests": 31035,
+			"reviews": 0,
+			"repos": 29359
+		},
+		{
+			"date": "2013-07-01",
+			"commits": 821777,
+			"restricted": 495477,
+			"issues": 40012,
+			"pullRequests": 34570,
+			"reviews": 0,
+			"repos": 32091
+		},
+		{
+			"date": "2013-08-01",
+			"commits": 847710,
+			"restricted": 501889,
+			"issues": 41202,
+			"pullRequests": 36403,
+			"reviews": 0,
+			"repos": 33084
+		},
+		{
+			"date": "2013-09-01",
+			"commits": 841875,
+			"restricted": 503302,
+			"issues": 40815,
+			"pullRequests": 36105,
+			"reviews": 0,
+			"repos": 32366
+		},
+		{
+			"date": "2013-10-01",
+			"commits": 937102,
+			"restricted": 571462,
+			"issues": 44978,
+			"pullRequests": 40424,
+			"reviews": 0,
+			"repos": 35621
+		},
+		{
+			"date": "2013-11-01",
+			"commits": 920534,
+			"restricted": 541332,
+			"issues": 43701,
+			"pullRequests": 39272,
+			"reviews": 0,
+			"repos": 35413
+		},
+		{
+			"date": "2013-12-01",
+			"commits": 875643,
+			"restricted": 498056,
+			"issues": 43115,
+			"pullRequests": 38763,
+			"reviews": 0,
+			"repos": 35025
+		},
+		{
+			"date": "2014-01-01",
+			"commits": 997419,
+			"restricted": 606236,
+			"issues": 52760,
+			"pullRequests": 46893,
+			"reviews": 0,
+			"repos": 38490
+		},
+		{
+			"date": "2014-02-01",
+			"commits": 964729,
+			"restricted": 618669,
+			"issues": 54117,
+			"pullRequests": 48241,
+			"reviews": 0,
+			"repos": 38022
+		},
+		{
+			"date": "2014-03-01",
+			"commits": 1096986,
+			"restricted": 673409,
+			"issues": 56693,
+			"pullRequests": 53720,
+			"reviews": 0,
+			"repos": 43605
+		},
+		{
+			"date": "2014-04-01",
+			"commits": 1060216,
+			"restricted": 648087,
+			"issues": 54491,
+			"pullRequests": 52358,
+			"reviews": 0,
+			"repos": 42334
+		},
+		{
+			"date": "2014-05-01",
+			"commits": 1092169,
+			"restricted": 672723,
+			"issues": 64367,
+			"pullRequests": 54260,
+			"reviews": 0,
+			"repos": 43317
+		},
+		{
+			"date": "2014-06-01",
+			"commits": 1026636,
+			"restricted": 659689,
+			"issues": 57102,
+			"pullRequests": 54515,
+			"reviews": 0,
+			"repos": 41387
+		},
+		{
+			"date": "2014-07-01",
+			"commits": 1101501,
+			"restricted": 726553,
+			"issues": 59971,
+			"pullRequests": 60292,
+			"reviews": 0,
+			"repos": 44261
+		},
+		{
+			"date": "2014-08-01",
+			"commits": 1151516,
+			"restricted": 711704,
+			"issues": 61941,
+			"pullRequests": 59513,
+			"reviews": 0,
+			"repos": 43762
+		},
+		{
+			"date": "2014-09-01",
+			"commits": 1138640,
+			"restricted": 739657,
+			"issues": 62245,
+			"pullRequests": 58893,
+			"reviews": 0,
+			"repos": 43205
+		},
+		{
+			"date": "2014-10-01",
+			"commits": 1233103,
+			"restricted": 801860,
+			"issues": 72405,
+			"pullRequests": 64572,
+			"reviews": 0,
+			"repos": 48230
+		},
+		{
+			"date": "2014-11-01",
+			"commits": 1220895,
+			"restricted": 750031,
+			"issues": 64430,
+			"pullRequests": 64205,
+			"reviews": 0,
+			"repos": 47284
+		},
+		{
+			"date": "2014-12-01",
+			"commits": 1216088,
+			"restricted": 718160,
+			"issues": 63787,
+			"pullRequests": 64289,
+			"reviews": 0,
+			"repos": 46269
+		},
+		{
+			"date": "2015-01-01",
+			"commits": 1339024,
+			"restricted": 824489,
+			"issues": 74598,
+			"pullRequests": 76264,
+			"reviews": 0,
+			"repos": 51957
+		},
+		{
+			"date": "2015-02-01",
+			"commits": 1288671,
+			"restricted": 851850,
+			"issues": 73269,
+			"pullRequests": 77127,
+			"reviews": 0,
+			"repos": 49343
+		},
+		{
+			"date": "2015-03-01",
+			"commits": 1463670,
+			"restricted": 977345,
+			"issues": 88704,
+			"pullRequests": 86991,
+			"reviews": 0,
+			"repos": 63308
+		},
+		{
+			"date": "2015-04-01",
+			"commits": 1402802,
+			"restricted": 940468,
+			"issues": 82385,
+			"pullRequests": 85168,
+			"reviews": 0,
+			"repos": 57711
+		},
+		{
+			"date": "2015-05-01",
+			"commits": 1374043,
+			"restricted": 934420,
+			"issues": 79265,
+			"pullRequests": 87213,
+			"reviews": 0,
+			"repos": 56941
+		},
+		{
+			"date": "2015-06-01",
+			"commits": 1316640,
+			"restricted": 979550,
+			"issues": 90226,
+			"pullRequests": 87536,
+			"reviews": 0,
+			"repos": 56353
+		},
+		{
+			"date": "2015-07-01",
+			"commits": 1366468,
+			"restricted": 1003791,
+			"issues": 88090,
+			"pullRequests": 92225,
+			"reviews": 0,
+			"repos": 60198
+		},
+		{
+			"date": "2015-08-01",
+			"commits": 1337790,
+			"restricted": 997894,
+			"issues": 96403,
+			"pullRequests": 92002,
+			"reviews": 0,
+			"repos": 60140
+		},
+		{
+			"date": "2015-09-01",
+			"commits": 1379987,
+			"restricted": 1060912,
+			"issues": 94943,
+			"pullRequests": 95677,
+			"reviews": 0,
+			"repos": 62696
+		},
+		{
+			"date": "2015-10-01",
+			"commits": 1510735,
+			"restricted": 1105861,
+			"issues": 89915,
+			"pullRequests": 106173,
+			"reviews": 0,
+			"repos": 66079
+		},
+		{
+			"date": "2015-11-01",
+			"commits": 1449519,
+			"restricted": 1084287,
+			"issues": 87824,
+			"pullRequests": 101402,
+			"reviews": 0,
+			"repos": 65124
+		},
+		{
+			"date": "2015-12-01",
+			"commits": 1406508,
+			"restricted": 1008447,
+			"issues": 82533,
+			"pullRequests": 97451,
+			"reviews": 0,
+			"repos": 64875
+		},
+		{
+			"date": "2016-01-01",
+			"commits": 1584956,
+			"restricted": 1141300,
+			"issues": 95449,
+			"pullRequests": 111547,
+			"reviews": 0,
+			"repos": 70201
+		},
+		{
+			"date": "2016-02-01",
+			"commits": 1566018,
+			"restricted": 1215690,
+			"issues": 94699,
+			"pullRequests": 116849,
+			"reviews": 0,
+			"repos": 65213
+		},
+		{
+			"date": "2016-03-01",
+			"commits": 1705322,
+			"restricted": 1335431,
+			"issues": 110674,
+			"pullRequests": 126148,
+			"reviews": 0,
+			"repos": 75851
+		},
+		{
+			"date": "2016-04-01",
+			"commits": 1677412,
+			"restricted": 1269578,
+			"issues": 95234,
+			"pullRequests": 120060,
+			"reviews": 0,
+			"repos": 71635
+		},
+		{
+			"date": "2016-05-01",
+			"commits": 1564330,
+			"restricted": 1298368,
+			"issues": 93265,
+			"pullRequests": 117162,
+			"reviews": 0,
+			"repos": 71874
+		},
+		{
+			"date": "2016-06-01",
+			"commits": 1524703,
+			"restricted": 1327298,
+			"issues": 90383,
+			"pullRequests": 116437,
+			"reviews": 0,
+			"repos": 68900
+		},
+		{
+			"date": "2016-07-01",
+			"commits": 1589077,
+			"restricted": 1265697,
+			"issues": 90566,
+			"pullRequests": 112791,
+			"reviews": 0,
+			"repos": 71215
+		},
+		{
+			"date": "2016-08-01",
+			"commits": 1617285,
+			"restricted": 1389018,
+			"issues": 96757,
+			"pullRequests": 124434,
+			"reviews": 16,
+			"repos": 74113
+		},
+		{
+			"date": "2016-09-01",
+			"commits": 1526869,
+			"restricted": 1411260,
+			"issues": 97951,
+			"pullRequests": 123455,
+			"reviews": 34586,
+			"repos": 72986
+		},
+		{
+			"date": "2016-10-01",
+			"commits": 1557541,
+			"restricted": 1443869,
+			"issues": 101484,
+			"pullRequests": 134011,
+			"reviews": 61835,
+			"repos": 78162
+		},
+		{
+			"date": "2016-11-01",
+			"commits": 1503931,
+			"restricted": 1532906,
+			"issues": 96873,
+			"pullRequests": 126446,
+			"reviews": 61180,
+			"repos": 75483
+		},
+		{
+			"date": "2016-12-01",
+			"commits": 1468721,
+			"restricted": 1348592,
+			"issues": 86947,
+			"pullRequests": 118632,
+			"reviews": 59732,
+			"repos": 74818
+		},
+		{
+			"date": "2017-01-01",
+			"commits": 1578112,
+			"restricted": 1556331,
+			"issues": 102937,
+			"pullRequests": 134431,
+			"reviews": 75481,
+			"repos": 76459
+		},
+		{
+			"date": "2017-02-01",
+			"commits": 1601976,
+			"restricted": 1561597,
+			"issues": 101156,
+			"pullRequests": 132084,
+			"reviews": 80148,
+			"repos": 75921
+		},
+		{
+			"date": "2017-03-01",
+			"commits": 1856382,
+			"restricted": 1825192,
+			"issues": 112946,
+			"pullRequests": 154877,
+			"reviews": 92927,
+			"repos": 90021
+		},
+		{
+			"date": "2017-04-01",
+			"commits": 1670884,
+			"restricted": 1610627,
+			"issues": 98681,
+			"pullRequests": 136519,
+			"reviews": 84758,
+			"repos": 80934
+		},
+		{
+			"date": "2017-05-01",
+			"commits": 1707131,
+			"restricted": 1756477,
+			"issues": 105037,
+			"pullRequests": 148789,
+			"reviews": 94522,
+			"repos": 84861
+		},
+		{
+			"date": "2017-06-01",
+			"commits": 1627481,
+			"restricted": 1724071,
+			"issues": 101305,
+			"pullRequests": 141685,
+			"reviews": 93335,
+			"repos": 80465
+		},
+		{
+			"date": "2017-07-01",
+			"commits": 1580907,
+			"restricted": 1715107,
+			"issues": 102000,
+			"pullRequests": 138219,
+			"reviews": 90827,
+			"repos": 81969
+		},
+		{
+			"date": "2017-08-01",
+			"commits": 1600285,
+			"restricted": 1867002,
+			"issues": 104872,
+			"pullRequests": 146527,
+			"reviews": 97699,
+			"repos": 83368
+		},
+		{
+			"date": "2017-09-01",
+			"commits": 1591862,
+			"restricted": 1786745,
+			"issues": 101125,
+			"pullRequests": 142949,
+			"reviews": 93099,
+			"repos": 82984
+		},
+		{
+			"date": "2017-10-01",
+			"commits": 1721032,
+			"restricted": 1911286,
+			"issues": 112012,
+			"pullRequests": 167844,
+			"reviews": 108667,
+			"repos": 90675
+		},
+		{
+			"date": "2017-11-01",
+			"commits": 1690821,
+			"restricted": 1892190,
+			"issues": 109215,
+			"pullRequests": 155611,
+			"reviews": 103305,
+			"repos": 88857
+		},
+		{
+			"date": "2017-12-01",
+			"commits": 1576127,
+			"restricted": 1584444,
+			"issues": 92681,
+			"pullRequests": 135837,
+			"reviews": 89870,
+			"repos": 82826
+		},
+		{
+			"date": "2018-01-01",
+			"commits": 1777574,
+			"restricted": 2047582,
+			"issues": 117971,
+			"pullRequests": 159333,
+			"reviews": 112412,
+			"repos": 93488
+		},
+		{
+			"date": "2018-02-01",
+			"commits": 1689261,
+			"restricted": 1909938,
+			"issues": 110356,
+			"pullRequests": 154105,
+			"reviews": 109393,
+			"repos": 82399
+		},
+		{
+			"date": "2018-03-01",
+			"commits": 1951702,
+			"restricted": 2146558,
+			"issues": 121414,
+			"pullRequests": 175286,
+			"reviews": 125500,
+			"repos": 98146
+		},
+		{
+			"date": "2018-04-01",
+			"commits": 1760406,
+			"restricted": 2050393,
+			"issues": 111422,
+			"pullRequests": 163414,
+			"reviews": 117599,
+			"repos": 91169
+		},
+		{
+			"date": "2018-05-01",
+			"commits": 1816075,
+			"restricted": 2111950,
+			"issues": 114072,
+			"pullRequests": 168917,
+			"reviews": 123329,
+			"repos": 92042
+		},
+		{
+			"date": "2018-06-01",
+			"commits": 1754190,
+			"restricted": 2001147,
+			"issues": 106234,
+			"pullRequests": 160759,
+			"reviews": 120157,
+			"repos": 85629
+		},
+		{
+			"date": "2018-07-01",
+			"commits": 1783321,
+			"restricted": 2036767,
+			"issues": 114576,
+			"pullRequests": 164468,
+			"reviews": 123707,
+			"repos": 86548
+		},
+		{
+			"date": "2018-08-01",
+			"commits": 1827446,
+			"restricted": 2194505,
+			"issues": 115084,
+			"pullRequests": 173566,
+			"reviews": 133686,
+			"repos": 90081
+		},
+		{
+			"date": "2018-09-01",
+			"commits": 1784821,
+			"restricted": 2059852,
+			"issues": 106703,
+			"pullRequests": 166597,
+			"reviews": 126528,
+			"repos": 87182
+		},
+		{
+			"date": "2018-10-01",
+			"commits": 1971179,
+			"restricted": 2441582,
+			"issues": 121263,
+			"pullRequests": 211789,
+			"reviews": 158461,
+			"repos": 99427
+		},
+		{
+			"date": "2018-11-01",
+			"commits": 1869706,
+			"restricted": 2258476,
+			"issues": 111505,
+			"pullRequests": 179357,
+			"reviews": 142451,
+			"repos": 91000
+		},
+		{
+			"date": "2018-12-01",
+			"commits": 1764951,
+			"restricted": 1878718,
+			"issues": 95733,
+			"pullRequests": 159963,
+			"reviews": 119497,
+			"repos": 88462
+		},
+		{
+			"date": "2019-01-01",
+			"commits": 1959662,
+			"restricted": 2372640,
+			"issues": 114724,
+			"pullRequests": 190404,
+			"reviews": 149881,
+			"repos": 96206
+		},
+		{
+			"date": "2019-02-01",
+			"commits": 1842848,
+			"restricted": 2330630,
+			"issues": 108048,
+			"pullRequests": 185583,
+			"reviews": 147119,
+			"repos": 86874
+		},
+		{
+			"date": "2019-03-01",
+			"commits": 2036736,
+			"restricted": 2569194,
+			"issues": 119828,
+			"pullRequests": 203814,
+			"reviews": 163227,
+			"repos": 102193
+		},
+		{
+			"date": "2019-04-01",
+			"commits": 1958952,
+			"restricted": 2503315,
+			"issues": 111151,
+			"pullRequests": 199732,
+			"reviews": 161063,
+			"repos": 99397
+		},
+		{
+			"date": "2019-05-01",
+			"commits": 2001968,
+			"restricted": 2547782,
+			"issues": 116008,
+			"pullRequests": 200397,
+			"reviews": 163216,
+			"repos": 99529
+		},
+		{
+			"date": "2019-06-01",
+			"commits": 1886557,
+			"restricted": 2341688,
+			"issues": 103785,
+			"pullRequests": 186050,
+			"reviews": 154434,
+			"repos": 90766
+		},
+		{
+			"date": "2019-07-01",
+			"commits": 1952263,
+			"restricted": 2536825,
+			"issues": 107499,
+			"pullRequests": 199729,
+			"reviews": 168892,
+			"repos": 97974
+		},
+		{
+			"date": "2019-08-01",
+			"commits": 1943931,
+			"restricted": 2579155,
+			"issues": 109587,
+			"pullRequests": 201149,
+			"reviews": 170624,
+			"repos": 94966
+		},
+		{
+			"date": "2019-09-01",
+			"commits": 2002262,
+			"restricted": 2596460,
+			"issues": 107328,
+			"pullRequests": 198987,
+			"reviews": 165223,
+			"repos": 93283
+		},
+		{
+			"date": "2019-10-01",
+			"commits": 2162759,
+			"restricted": 2834381,
+			"issues": 120469,
+			"pullRequests": 241748,
+			"reviews": 203904,
+			"repos": 104504
+		},
+		{
+			"date": "2019-11-01",
+			"commits": 2057350,
+			"restricted": 2636404,
+			"issues": 111845,
+			"pullRequests": 211171,
+			"reviews": 175208,
+			"repos": 96304
+		},
+		{
+			"date": "2019-12-01",
+			"commits": 1943924,
+			"restricted": 2405653,
+			"issues": 98876,
+			"pullRequests": 194927,
+			"reviews": 152374,
+			"repos": 92448
+		},
+		{
+			"date": "2020-01-01",
+			"commits": 2085831,
+			"restricted": 2810962,
+			"issues": 115892,
+			"pullRequests": 220685,
+			"reviews": 183698,
+			"repos": 96712
+		},
+		{
+			"date": "2020-02-01",
+			"commits": 2090154,
+			"restricted": 2806868,
+			"issues": 114686,
+			"pullRequests": 226567,
+			"reviews": 184016,
+			"repos": 94050
+		},
+		{
+			"date": "2020-03-01",
+			"commits": 2425798,
+			"restricted": 3216253,
+			"issues": 131817,
+			"pullRequests": 259315,
+			"reviews": 218732,
+			"repos": 111109
+		},
+		{
+			"date": "2020-04-01",
+			"commits": 2653339,
+			"restricted": 3479753,
+			"issues": 147531,
+			"pullRequests": 279005,
+			"reviews": 233629,
+			"repos": 119777
+		},
+		{
+			"date": "2020-05-01",
+			"commits": 2631187,
+			"restricted": 3407613,
+			"issues": 146777,
+			"pullRequests": 277414,
+			"reviews": 233375,
+			"repos": 119821
+		},
+		{
+			"date": "2020-06-01",
+			"commits": 2425803,
+			"restricted": 3283842,
+			"issues": 133667,
+			"pullRequests": 259489,
+			"reviews": 229953,
+			"repos": 108792
+		},
+		{
+			"date": "2020-07-01",
+			"commits": 2421956,
+			"restricted": 3287859,
+			"issues": 131924,
+			"pullRequests": 262097,
+			"reviews": 232665,
+			"repos": 115604
+		},
+		{
+			"date": "2020-08-01",
+			"commits": 2359909,
+			"restricted": 3120951,
+			"issues": 125286,
+			"pullRequests": 245719,
+			"reviews": 215956,
+			"repos": 106722
+		},
+		{
+			"date": "2020-09-01",
+			"commits": 2346191,
+			"restricted": 3253438,
+			"issues": 124312,
+			"pullRequests": 251860,
+			"reviews": 221866,
+			"repos": 104742
+		},
+		{
+			"date": "2020-10-01",
+			"commits": 2451749,
+			"restricted": 3384152,
+			"issues": 134518,
+			"pullRequests": 283967,
+			"reviews": 253236,
+			"repos": 111788
+		},
+		{
+			"date": "2020-11-01",
+			"commits": 2403264,
+			"restricted": 3297240,
+			"issues": 121784,
+			"pullRequests": 249655,
+			"reviews": 217692,
+			"repos": 102252
+		},
+		{
+			"date": "2020-12-01",
+			"commits": 2497340,
+			"restricted": 3073736,
+			"issues": 115382,
+			"pullRequests": 240311,
+			"reviews": 199214,
+			"repos": 105376
+		},
+		{
+			"date": "2021-01-01",
+			"commits": 2571590,
+			"restricted": 3353384,
+			"issues": 129996,
+			"pullRequests": 255364,
+			"reviews": 217766,
+			"repos": 109997
+		},
+		{
+			"date": "2021-02-01",
+			"commits": 2461070,
+			"restricted": 3343354,
+			"issues": 122601,
+			"pullRequests": 256870,
+			"reviews": 226137,
+			"repos": 101169
+		},
+		{
+			"date": "2021-03-01",
+			"commits": 2762893,
+			"restricted": 4069226,
+			"issues": 138211,
+			"pullRequests": 295916,
+			"reviews": 266158,
+			"repos": 114225
+		},
+		{
+			"date": "2021-04-01",
+			"commits": 2583883,
+			"restricted": 3767920,
+			"issues": 129387,
+			"pullRequests": 273233,
+			"reviews": 247322,
+			"repos": 108239
+		},
+		{
+			"date": "2021-05-01",
+			"commits": 2580668,
+			"restricted": 3574396,
+			"issues": 125909,
+			"pullRequests": 264292,
+			"reviews": 243418,
+			"repos": 107837
+		},
+		{
+			"date": "2021-06-01",
+			"commits": 2460487,
+			"restricted": 3622555,
+			"issues": 123249,
+			"pullRequests": 254667,
+			"reviews": 243867,
+			"repos": 103484
+		},
+		{
+			"date": "2021-07-01",
+			"commits": 2434949,
+			"restricted": 3440695,
+			"issues": 117321,
+			"pullRequests": 246224,
+			"reviews": 232871,
+			"repos": 104907
+		},
+		{
+			"date": "2021-08-01",
+			"commits": 2484560,
+			"restricted": 3681128,
+			"issues": 123373,
+			"pullRequests": 253589,
+			"reviews": 238173,
+			"repos": 108580
+		},
+		{
+			"date": "2021-09-01",
+			"commits": 2617580,
+			"restricted": 3798152,
+			"issues": 124417,
+			"pullRequests": 258043,
+			"reviews": 243071,
+			"repos": 108570
+		},
+		{
+			"date": "2021-10-01",
+			"commits": 2685453,
+			"restricted": 3830474,
+			"issues": 129067,
+			"pullRequests": 281754,
+			"reviews": 260782,
+			"repos": 112205
+		},
+		{
+			"date": "2021-11-01",
+			"commits": 2573956,
+			"restricted": 3766851,
+			"issues": 127311,
+			"pullRequests": 267172,
+			"reviews": 249464,
+			"repos": 106191
+		},
+		{
+			"date": "2021-12-01",
+			"commits": 2624341,
+			"restricted": 3713262,
+			"issues": 116494,
+			"pullRequests": 249204,
+			"reviews": 221247,
+			"repos": 110779
+		},
+		{
+			"date": "2022-01-01",
+			"commits": 2845438,
+			"restricted": 4220566,
+			"issues": 133664,
+			"pullRequests": 279406,
+			"reviews": 263897,
+			"repos": 117537
+		},
+		{
+			"date": "2022-02-01",
+			"commits": 2642618,
+			"restricted": 3873242,
+			"issues": 124734,
+			"pullRequests": 268705,
+			"reviews": 259590,
+			"repos": 109468
+		},
+		{
+			"date": "2022-03-01",
+			"commits": 2956625,
+			"restricted": 4380866,
+			"issues": 134338,
+			"pullRequests": 303377,
+			"reviews": 295864,
+			"repos": 120097
+		},
+		{
+			"date": "2022-04-01",
+			"commits": 2766493,
+			"restricted": 4053057,
+			"issues": 125370,
+			"pullRequests": 282633,
+			"reviews": 268548,
+			"repos": 111295
+		},
+		{
+			"date": "2022-05-01",
+			"commits": 2893858,
+			"restricted": 4100538,
+			"issues": 128328,
+			"pullRequests": 301743,
+			"reviews": 284280,
+			"repos": 112446
+		},
+		{
+			"date": "2022-06-01",
+			"commits": 2792823,
+			"restricted": 4121488,
+			"issues": 130036,
+			"pullRequests": 289710,
+			"reviews": 275728,
+			"repos": 110431
+		},
+		{
+			"date": "2022-07-01",
+			"commits": 2696270,
+			"restricted": 4021049,
+			"issues": 124675,
+			"pullRequests": 288815,
+			"reviews": 270218,
+			"repos": 111842
+		},
+		{
+			"date": "2022-08-01",
+			"commits": 2911809,
+			"restricted": 4422633,
+			"issues": 129641,
+			"pullRequests": 317572,
+			"reviews": 303259,
+			"repos": 115553
+		},
+		{
+			"date": "2022-09-01",
+			"commits": 2781295,
+			"restricted": 4286850,
+			"issues": 128264,
+			"pullRequests": 304101,
+			"reviews": 293277,
+			"repos": 112032
+		},
+		{
+			"date": "2022-10-01",
+			"commits": 2962370,
+			"restricted": 4268893,
+			"issues": 135825,
+			"pullRequests": 339807,
+			"reviews": 317167,
+			"repos": 120253
+		},
+		{
+			"date": "2022-11-01",
+			"commits": 2853469,
+			"restricted": 4403148,
+			"issues": 135410,
+			"pullRequests": 326801,
+			"reviews": 303206,
+			"repos": 113088
+		},
+		{
+			"date": "2022-12-01",
+			"commits": 2823619,
+			"restricted": 3899160,
+			"issues": 116752,
+			"pullRequests": 287891,
+			"reviews": 256804,
+			"repos": 108645
+		},
+		{
+			"date": "2023-01-01",
+			"commits": 3028466,
+			"restricted": 4458731,
+			"issues": 134950,
+			"pullRequests": 326225,
+			"reviews": 307386,
+			"repos": 116350
+		},
+		{
+			"date": "2023-02-01",
+			"commits": 2924041,
+			"restricted": 4484806,
+			"issues": 137950,
+			"pullRequests": 328060,
+			"reviews": 307052,
+			"repos": 114627
+		},
+		{
+			"date": "2023-03-01",
+			"commits": 3315950,
+			"restricted": 5099690,
+			"issues": 148762,
+			"pullRequests": 370935,
+			"reviews": 350094,
+			"repos": 131461
+		},
+		{
+			"date": "2023-04-01",
+			"commits": 3021239,
+			"restricted": 4498884,
+			"issues": 131692,
+			"pullRequests": 322903,
+			"reviews": 304166,
+			"repos": 121815
+		},
+		{
+			"date": "2023-05-01",
+			"commits": 3107017,
+			"restricted": 4865041,
+			"issues": 130491,
+			"pullRequests": 338093,
+			"reviews": 326223,
+			"repos": 118604
+		},
+		{
+			"date": "2023-06-01",
+			"commits": 2920255,
+			"restricted": 4666669,
+			"issues": 125512,
+			"pullRequests": 332654,
+			"reviews": 316224,
+			"repos": 112469
+		},
+		{
+			"date": "2023-07-01",
+			"commits": 3142424,
+			"restricted": 4713187,
+			"issues": 124126,
+			"pullRequests": 328353,
+			"reviews": 310380,
+			"repos": 115234
+		},
+		{
+			"date": "2023-08-01",
+			"commits": 3268156,
+			"restricted": 5015270,
+			"issues": 130178,
+			"pullRequests": 352563,
+			"reviews": 331019,
+			"repos": 117411
+		},
+		{
+			"date": "2023-09-01",
+			"commits": 3110302,
+			"restricted": 4816099,
+			"issues": 124034,
+			"pullRequests": 337684,
+			"reviews": 319022,
+			"repos": 111614
+		},
+		{
+			"date": "2023-10-01",
+			"commits": 3183755,
+			"restricted": 5179765,
+			"issues": 133996,
+			"pullRequests": 374252,
+			"reviews": 352391,
+			"repos": 118776
+		},
+		{
+			"date": "2023-11-01",
+			"commits": 3120311,
+			"restricted": 5152470,
+			"issues": 127916,
+			"pullRequests": 361062,
+			"reviews": 325367,
+			"repos": 117723
+		},
+		{
+			"date": "2023-12-01",
+			"commits": 3152583,
+			"restricted": 4502304,
+			"issues": 109600,
+			"pullRequests": 319412,
+			"reviews": 275900,
+			"repos": 113810
+		},
+		{
+			"date": "2024-01-01",
+			"commits": 3495968,
+			"restricted": 5318935,
+			"issues": 131076,
+			"pullRequests": 365242,
+			"reviews": 342190,
+			"repos": 124780
+		},
+		{
+			"date": "2024-02-01",
+			"commits": 3267257,
+			"restricted": 5441448,
+			"issues": 125395,
+			"pullRequests": 354480,
+			"reviews": 341663,
+			"repos": 118630
+		},
+		{
+			"date": "2024-03-01",
+			"commits": 3394419,
+			"restricted": 5457218,
+			"issues": 131611,
+			"pullRequests": 374634,
+			"reviews": 354866,
+			"repos": 128035
+		},
+		{
+			"date": "2024-04-01",
+			"commits": 3369862,
+			"restricted": 5402024,
+			"issues": 125836,
+			"pullRequests": 370303,
+			"reviews": 365951,
+			"repos": 121684
+		},
+		{
+			"date": "2024-05-01",
+			"commits": 3461000,
+			"restricted": 5480870,
+			"issues": 132926,
+			"pullRequests": 381350,
+			"reviews": 353573,
+			"repos": 128886
+		},
+		{
+			"date": "2024-06-01",
+			"commits": 3271998,
+			"restricted": 5174537,
+			"issues": 117326,
+			"pullRequests": 352030,
+			"reviews": 326671,
+			"repos": 119518
+		},
+		{
+			"date": "2024-07-01",
+			"commits": 3396202,
+			"restricted": 5714360,
+			"issues": 129471,
+			"pullRequests": 374255,
+			"reviews": 352163,
+			"repos": 125515
+		},
+		{
+			"date": "2024-08-01",
+			"commits": 3493691,
+			"restricted": 6480996,
+			"issues": 120556,
+			"pullRequests": 361119,
+			"reviews": 344190,
+			"repos": 123506
+		},
+		{
+			"date": "2024-09-01",
+			"commits": 3440880,
+			"restricted": 6262852,
+			"issues": 124070,
+			"pullRequests": 368441,
+			"reviews": 339285,
+			"repos": 123779
+		},
+		{
+			"date": "2024-10-01",
+			"commits": 3634477,
+			"restricted": 7474695,
+			"issues": 131935,
+			"pullRequests": 401270,
+			"reviews": 381773,
+			"repos": 131647
+		},
+		{
+			"date": "2024-11-01",
+			"commits": 3392187,
+			"restricted": 7369789,
+			"issues": 119802,
+			"pullRequests": 363154,
+			"reviews": 339011,
+			"repos": 122939
+		},
+		{
+			"date": "2024-12-01",
+			"commits": 3377059,
+			"restricted": 7054132,
+			"issues": 108203,
+			"pullRequests": 336208,
+			"reviews": 306962,
+			"repos": 121321
+		},
+		{
+			"date": "2025-01-01",
+			"commits": 3908688,
+			"restricted": 7928540,
+			"issues": 141708,
+			"pullRequests": 381044,
+			"reviews": 359488,
+			"repos": 132156
+		},
+		{
+			"date": "2025-02-01",
+			"commits": 3417591,
+			"restricted": 7610266,
+			"issues": 131698,
+			"pullRequests": 387459,
+			"reviews": 348318,
+			"repos": 126814
+		},
+		{
+			"date": "2025-03-01",
+			"commits": 3786452,
+			"restricted": 8585250,
+			"issues": 140294,
+			"pullRequests": 411649,
+			"reviews": 379644,
+			"repos": 138193
+		},
+		{
+			"date": "2025-04-01",
+			"commits": 3563893,
+			"restricted": 8411952,
+			"issues": 127384,
+			"pullRequests": 381780,
+			"reviews": 359837,
+			"repos": 129527
+		},
+		{
+			"date": "2025-05-01",
+			"commits": 3721828,
+			"restricted": 8522893,
+			"issues": 126588,
+			"pullRequests": 397949,
+			"reviews": 351054,
+			"repos": 134101
+		},
+		{
+			"date": "2025-06-01",
+			"commits": 3599873,
+			"restricted": 8216536,
+			"issues": 124954,
+			"pullRequests": 407082,
+			"reviews": 348599,
+			"repos": 129632
+		},
+		{
+			"date": "2025-07-01",
+			"commits": 3786885,
+			"restricted": 7921160,
+			"issues": 135095,
+			"pullRequests": 435920,
+			"reviews": 368903,
+			"repos": 139491
+		},
+		{
+			"date": "2025-08-01",
+			"commits": 3941585,
+			"restricted": 7804451,
+			"issues": 127179,
+			"pullRequests": 420983,
+			"reviews": 357558,
+			"repos": 135728
+		},
+		{
+			"date": "2025-09-01",
+			"commits": 3836231,
+			"restricted": 7880498,
+			"issues": 132638,
+			"pullRequests": 426424,
+			"reviews": 380037,
+			"repos": 133023
+		},
+		{
+			"date": "2025-10-01",
+			"commits": 4210245,
+			"restricted": 8684923,
+			"issues": 146474,
+			"pullRequests": 458700,
+			"reviews": 399117,
+			"repos": 141804
+		},
+		{
+			"date": "2025-11-01",
+			"commits": 4140496,
+			"restricted": 8504278,
+			"issues": 134894,
+			"pullRequests": 439710,
+			"reviews": 361108,
+			"repos": 136655
+		},
+		{
+			"date": "2025-12-01",
+			"commits": 4368898,
+			"restricted": 8648827,
+			"issues": 136595,
+			"pullRequests": 456012,
+			"reviews": 344378,
+			"repos": 137736
+		},
+		{
+			"date": "2026-01-01",
+			"commits": 5032381,
+			"restricted": 10379759,
+			"issues": 163162,
+			"pullRequests": 547648,
+			"reviews": 385358,
+			"repos": 159477
+		},
+		{
+			"date": "2026-02-01",
+			"commits": 5365984,
+			"restricted": 11775815,
+			"issues": 192373,
+			"pullRequests": 641218,
+			"reviews": 396728,
+			"repos": 161027
+		},
+		{
+			"date": "2026-03-01",
+			"commits": 6261985,
+			"restricted": 15138830,
+			"issues": 266827,
+			"pullRequests": 801611,
+			"reviews": 477394,
+			"repos": 193009
+		},
+		{
+			"date": "2026-04-01",
+			"commits": 6235140,
+			"restricted": 15472207,
+			"issues": 268954,
+			"pullRequests": 823639,
+			"reviews": 457043,
+			"repos": 185413
+		},
+		{
+			"date": "2026-05-01",
+			"commits": 6727501,
+			"restricted": 16324606,
+			"issues": 294732,
+			"pullRequests": 991294,
+			"reviews": 445776,
+			"repos": 175059
+		},
+		{
+			"date": "2026-06-01",
+			"commits": 6635302,
+			"restricted": 17056335,
+			"issues": 300733,
+			"pullRequests": 1048924,
+			"reviews": 472963,
+			"repos": 165366
+		},
+		{
+			"date": "2026-07-01",
+			"commits": 7246030,
+			"restricted": 19038792,
+			"issues": 374665,
+			"pullRequests": 1181510,
+			"reviews": 519813,
+			"repos": 166855
+		},
+		{
+			"date": "2026-08-01",
+			"commits": 7776232,
+			"restricted": 20146548,
+			"issues": 409310,
+			"pullRequests": 1319568,
+			"reviews": 511725,
+			"repos": 172083
+		},
+		{
+			"date": "2026-09-01",
+			"commits": 7943723,
+			"restricted": 22804588,
+			"issues": 463024,
+			"pullRequests": 1543200,
+			"reviews": 547749,
+			"repos": 165584
+		},
+		{
+			"date": "2026-10-01",
+			"commits": 8460801,
+			"restricted": 25123422,
+			"issues": 500214,
+			"pullRequests": 1750176,
+			"reviews": 533038,
+			"repos": 131496
+		},
+		{
+			"date": "2026-11-01",
+			"commits": 5900996,
+			"restricted": 15336743,
+			"issues": 380168,
+			"pullRequests": 1391973,
+			"reviews": 456635,
+			"repos": 72872
+		}
+	],
+	"upToDate": {
+		"2025-12-01": 347889,
+		"2026-01-01": 347889,
+		"2026-02-01": 347889,
+		"2026-03-01": 347889,
+		"2026-04-01": 347889,
+		"2026-05-01": 347889,
+		"2026-06-01": 347881,
+		"2026-07-01": 338745,
+		"2026-08-01": 338316,
+		"2026-09-01": 323943,
+		"2026-10-01": 229252,
+		"2026-11-01": 108527
+	}
+}
