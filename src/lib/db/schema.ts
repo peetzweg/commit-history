@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm";
 import {
+	type AnyPgColumn,
 	boolean,
 	date,
 	index,
@@ -78,8 +79,54 @@ export const entities = pgTable(
 		uniqueIndex("entities_user_github_node_id_idx")
 			.on(t.githubNodeId)
 			.where(sql`${t.kind} = 'user' AND ${t.githubNodeId} IS NOT NULL`),
+		// Every profile request resolves its login case-insensitively (`findByLogin`, the identity
+		// upsert). Without this, each one sequentially scanned the whole table, and at ~360k rows that
+		// saturated the database CPU and took the site down on 2026-12-12.
+		index("entities_kind_lower_login_idx").on(t.kind, sql`lower(${t.login})`),
+		// Leaderboard rank: each profile view counts the ranked users ahead of it once per metric.
+		// Partial on the `activeRankedUser()` population so those counts are index-only scans over a
+		// few MB instead of reads of the whole table. DESC NULLS LAST matches `metricOrder`, so the
+		// boards can walk the same indexes.
+		...(
+			[
+				["public", t.totalCommits],
+				["prs", t.totalPullRequests],
+				["issues", t.totalIssues],
+				["reviews", t.totalReviews],
+				["repos", t.totalRepos],
+				["private", t.totalRestricted],
+				["followers", t.followers],
+			] as const
+		).map(([metric, column]) =>
+			index(`entities_rank_${metric}_idx`)
+				.on(column.desc().nullsLast())
+				.where(rankedUserPredicate(t)),
+		),
+		// "total" ranks by `metricTotalExpr()` (leaderboard-rank.ts); the expression must stay
+		// identical to it or Postgres won't match the index. The six columns ride along so the rank
+		// count is index-only: without them Postgres reads the table for every row it counts.
+		index("entities_rank_total_idx")
+			.on(
+				sql`(${t.totalCommits} + coalesce(${t.totalIssues}, 0) + coalesce(${t.totalPullRequests}, 0) + coalesce(${t.totalReviews}, 0) + coalesce(${t.totalRepos}, 0) + ${t.totalRestricted}) DESC`,
+				t.totalCommits,
+				t.totalIssues,
+				t.totalPullRequests,
+				t.totalReviews,
+				t.totalRepos,
+				t.totalRestricted,
+			)
+			.where(rankedUserPredicate(t)),
 	],
 );
+
+/** `activeRankedUser()` (leaderboard-rank.ts) as a partial-index predicate. Keep them in step. */
+function rankedUserPredicate(t: {
+	kind: AnyPgColumn;
+	suspendedAt: AnyPgColumn;
+	builtAt: AnyPgColumn;
+}) {
+	return sql`${t.kind} = 'user' AND ${t.suspendedAt} IS NULL AND ${t.builtAt} IS NOT NULL`;
+}
 
 /**
  * Per-month commit counts. GitHub's numbers for a past month are settled, but a *stored* row for

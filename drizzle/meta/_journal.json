@@ -99,6 +99,13 @@
       "when": 1791877474140,
       "tag": "0013_month_to_date_snapshots",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1797073739152,
+      "tag": "0014_entities_lookup_and_rank_indexes",
+      "breakpoints": true
     }
   ]
 }

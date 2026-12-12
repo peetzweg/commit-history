@@ -1,0 +1,13 @@
+-- Production and dev got these indexes by hand (CREATE INDEX CONCURRENTLY) during the 2026-12-12
+-- outage, so IF NOT EXISTS makes this a no-op there. The short lock_timeout keeps a deploy from
+-- queueing behind live traffic for the table lock if it ever does need to build one.
+SET LOCAL lock_timeout = '5s';--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS "entities_kind_lower_login_idx" ON "entities" USING btree ("kind",lower("login"));--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS "entities_rank_public_idx" ON "entities" USING btree ("total_commits" DESC NULLS LAST) WHERE "entities"."kind" = 'user' AND "entities"."suspended_at" IS NULL AND "entities"."built_at" IS NOT NULL;--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS "entities_rank_prs_idx" ON "entities" USING btree ("total_pull_requests" DESC NULLS LAST) WHERE "entities"."kind" = 'user' AND "entities"."suspended_at" IS NULL AND "entities"."built_at" IS NOT NULL;--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS "entities_rank_issues_idx" ON "entities" USING btree ("total_issues" DESC NULLS LAST) WHERE "entities"."kind" = 'user' AND "entities"."suspended_at" IS NULL AND "entities"."built_at" IS NOT NULL;--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS "entities_rank_reviews_idx" ON "entities" USING btree ("total_reviews" DESC NULLS LAST) WHERE "entities"."kind" = 'user' AND "entities"."suspended_at" IS NULL AND "entities"."built_at" IS NOT NULL;--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS "entities_rank_repos_idx" ON "entities" USING btree ("total_repos" DESC NULLS LAST) WHERE "entities"."kind" = 'user' AND "entities"."suspended_at" IS NULL AND "entities"."built_at" IS NOT NULL;--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS "entities_rank_private_idx" ON "entities" USING btree ("total_restricted" DESC NULLS LAST) WHERE "entities"."kind" = 'user' AND "entities"."suspended_at" IS NULL AND "entities"."built_at" IS NOT NULL;--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS "entities_rank_followers_idx" ON "entities" USING btree ("followers" DESC NULLS LAST) WHERE "entities"."kind" = 'user' AND "entities"."suspended_at" IS NULL AND "entities"."built_at" IS NOT NULL;--> statement-breakpoint
+CREATE INDEX IF NOT EXISTS "entities_rank_total_idx" ON "entities" USING btree (("total_commits" + coalesce("total_issues", 0) + coalesce("total_pull_requests", 0) + coalesce("total_reviews", 0) + coalesce("total_repos", 0) + "total_restricted") DESC,"total_commits","total_issues","total_pull_requests","total_reviews","total_repos","total_restricted") WHERE "entities"."kind" = 'user' AND "entities"."suspended_at" IS NULL AND "entities"."built_at" IS NOT NULL;
