@@ -1,5 +1,5 @@
 import { describeError } from "#/lib/job-runner";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { db } from "#/lib/db";
 import { entities, profileNetworkMembers } from "#/lib/db/schema";
 import { runCurrentMonthRefresh } from "#/lib/current-month";
@@ -98,7 +98,7 @@ const discoverProfileNetwork = createProfileNetworkDiscovery({
 		const [owner] = await database
 			.select({ id: entities.id })
 			.from(entities)
-			.where(eq(entities.githubNodeId, nodeId))
+			.where(and(eq(entities.kind, "user"), eq(entities.githubNodeId, nodeId)))
 			.limit(1);
 		if (!owner) throw new Error(`Network owner ${nodeId} is not tracked.`);
 		return (
