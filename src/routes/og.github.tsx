@@ -1,16 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { type ChartMode, metricDelta } from "#/components/CommitChart";
-import {
-	isGithubHistoryEnabled,
-	queryGithubHistory,
-} from "#/lib/github-history";
+import { readGithubHistory } from "#/lib/github-history";
 import { METRIC_NOUN } from "#/lib/metrics";
-import {
-	githubCard,
-	OG_CACHE_CONTROL,
-	OG_FALLBACK_LOCATION,
-	renderPng,
-} from "#/lib/og-card";
+import { githubCard, OG_CACHE_CONTROL, renderPng } from "#/lib/og-card";
 
 const PNG_HEADERS = {
 	"content-type": "image/png",
@@ -40,15 +32,9 @@ export const Route = createFileRoute("/og/github")({
 	server: {
 		handlers: {
 			GET: async ({ request }) => {
-				if (!isGithubHistoryEnabled()) {
-					return new Response(null, {
-						status: 302,
-						headers: { location: OG_FALLBACK_LOCATION },
-					});
-				}
 				const metric = metricFrom(request);
 				try {
-					const { points, trackedUsers } = await queryGithubHistory();
+					const { points, trackedUsers } = await readGithubHistory();
 					const values = points.map((point) => metricDelta(point, metric));
 					const total = values.reduce((sum, value) => sum + value, 0);
 					const png = await renderPng(

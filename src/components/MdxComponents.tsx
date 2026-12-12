@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { MDXComponents } from "mdx/types";
 import type { ComponentProps } from "react";
+import { GithubActivityChart } from "#/components/GithubActivity";
 import { Person } from "#/components/Person";
 import { RankBoard } from "#/components/RankBoard";
 
@@ -58,7 +59,9 @@ export const mdxComponents: MDXComponents = {
 	a: MdxAnchor,
 	img: MdxImage,
 	// Custom blocks available to posts: the per-developer profile header and the styled
-	// leaderboard that opens each ranking article (mirrors the homepage board).
+	// leaderboard that opens each ranking article (mirrors the homepage board), plus the site-wide
+	// activity chart for posts with `dataset: github-activity`.
+	GithubActivityChart,
 	Person,
 	RankBoard,
 };

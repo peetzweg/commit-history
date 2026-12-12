@@ -1,7 +1,9 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { type ComponentType, lazy, Suspense } from "react";
+import { GithubHistoryProvider } from "#/components/GithubActivity";
 import { mdxComponents } from "#/components/MdxComponents";
 import { getPostMeta, loadPost } from "#/lib/content";
+import { getGithubHistory } from "#/lib/github-history";
 
 /**
  * Standalone long-form posts (src/content/posts/*.mdx) served flat at /-/<slug>, e.g.
@@ -41,13 +43,19 @@ function formatDate(iso: string) {
 }
 
 export const Route = createFileRoute("/-/$slug")({
-	loader: ({ params }) => {
-		const meta = getPostMeta(params.slug);
-		if (!meta) throw notFound();
-		return meta;
+	loader: async ({ params }) => {
+		const found = getPostMeta(params.slug);
+		if (!found) throw notFound();
+		// Data-backed posts are as fresh as their snapshot, so that date is the one we advertise.
+		const githubHistory =
+			found.dataset === "github-activity" ? await getGithubHistory() : null;
+		const meta = githubHistory
+			? { ...found, updatedAt: githubHistory.snapshotAt }
+			: found;
+		return { meta, githubHistory };
 	},
-	head: ({ params }) => {
-		const meta = getPostMeta(params.slug);
+	head: ({ loaderData }) => {
+		const meta = loaderData?.meta;
 		if (!meta) return {};
 		const url = `${SITE}/-/${meta.slug}`;
 		const ogImage = `${SITE}/og/posts/${meta.slug}.png`;
@@ -139,7 +147,7 @@ export const Route = createFileRoute("/-/$slug")({
 });
 
 function ArticlePage() {
-	const meta = Route.useLoaderData();
+	const { meta, githubHistory } = Route.useLoaderData();
 	const Body = articleBody(meta.slug);
 	return (
 		<main className="mx-auto max-w-3xl px-6 py-12">
@@ -161,9 +169,11 @@ function ArticlePage() {
 					</p>
 				</header>
 				<div className="prose prose-neutral mt-8 max-w-none">
-					<Suspense fallback={null}>
-						<Body components={mdxComponents} />
-					</Suspense>
+					<GithubHistoryProvider history={githubHistory}>
+						<Suspense fallback={null}>
+							<Body components={mdxComponents} />
+						</Suspense>
+					</GithubHistoryProvider>
 				</div>
 			</article>
 		</main>

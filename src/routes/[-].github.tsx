@@ -9,6 +9,7 @@ import {
 	metricDelta,
 } from "#/components/CommitChart";
 import { ExplainerLink } from "#/components/ExplainerLink";
+import { DataFreshness } from "#/components/GithubActivity";
 import { getGithubHistory } from "#/lib/github-history";
 import { METRIC_LABEL } from "#/lib/metrics";
 
@@ -118,7 +119,8 @@ function Stat({ label, value }: { label: string; value: string }) {
 }
 
 function GithubActivity() {
-	const { enabled, points, trackedUsers } = Route.useLoaderData();
+	const history = Route.useLoaderData();
+	const { points, trackedUsers } = history;
 	const { metric: mode = "public" } = Route.useSearch();
 	const total = cumulativeSeries(points, mode).at(-1) ?? 0;
 	const busiest = points.reduce(
@@ -140,12 +142,7 @@ function GithubActivity() {
 			<h1 className="mt-6 text-3xl font-bold leading-tight">{TITLE}</h1>
 			<p className="mt-3 max-w-2xl text-muted-foreground">{DESCRIPTION}</p>
 
-			{!enabled ? (
-				<p className="mt-10 rounded-xl border border-border p-6 text-muted-foreground">
-					This view is temporarily unavailable while we improve its data
-					pipeline.
-				</p>
-			) : points.length === 0 ? (
+			{points.length === 0 ? (
 				<p className="mt-10 rounded-xl border border-border p-6 text-muted-foreground">
 					No tracked monthly activity is available yet.
 				</p>
@@ -156,7 +153,7 @@ function GithubActivity() {
 						<Stat label={METRIC_LABEL[mode]} value={total.toLocaleString()} />
 						<Stat
 							label="Busiest month"
-							value={`${new Date(busiest.date).toLocaleDateString("en-US", { month: "short", year: "numeric" })} (+${metricDelta(busiest, mode).toLocaleString()})`}
+							value={`${new Date(busiest.date).toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" })} (+${metricDelta(busiest, mode).toLocaleString()})`}
 						/>
 					</div>
 					<motion.div
@@ -171,6 +168,7 @@ function GithubActivity() {
 						{chartCaption(mode)} across {trackedUsers.toLocaleString()} users
 						tracked by Commit History. <ExplainerLink metric={mode} />
 					</p>
+					<DataFreshness history={history} />
 					<div data-metric-bar-anchor className="mt-4 h-12" />
 				</>
 			)}
@@ -180,9 +178,18 @@ function GithubActivity() {
 				<p className="mt-2 max-w-2xl">
 					Each point is the sum of the completed calendar months stored for
 					tracked user profiles. Organizations are excluded so member work is
-					never counted twice; profiles under review and unreachable profiles
-					remain in the historical total. This is a growing sample of tracked
-					GitHub users, not a census of all GitHub activity.
+					never counted twice, and profiles under review are left out.
+					Unreachable profiles stay in: their history was real. This is a
+					growing sample of tracked GitHub users, not a census of all GitHub
+					activity. For what the numbers say, read{" "}
+					<Link
+						to="/-/$slug"
+						params={{ slug: "github-activity-over-time" }}
+						className="accent-text hover:underline"
+					>
+						GitHub activity over time
+					</Link>
+					.
 				</p>
 			</section>
 		</main>

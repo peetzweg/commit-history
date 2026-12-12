@@ -260,10 +260,12 @@ function PendingUser() {
 	return <UserPageSkeleton logins={parseLogins(user)} />;
 }
 
+// UTC: month dates are first-of-month strings, which local time shifts back a month west of UTC.
 function monthYear(date: string) {
 	return new Date(date).toLocaleDateString("en-US", {
 		year: "numeric",
 		month: "short",
+		timeZone: "UTC",
 	});
 }
 

@@ -30,10 +30,13 @@ function compact(n: number) {
 	return new Intl.NumberFormat("en-US", { notation: "compact" }).format(n);
 }
 
+// Month dates are UTC first-of-month strings; formatting them in local time shows the previous
+// month west of UTC (and can mismatch SSR on hydration).
 function monthLabel(date: string) {
 	return new Date(date).toLocaleDateString("en-US", {
 		month: "short",
 		year: "numeric",
+		timeZone: "UTC",
 	});
 }
 

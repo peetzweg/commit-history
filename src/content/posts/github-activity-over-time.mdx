@@ -1,0 +1,97 @@
+---
+title: "GitHub activity over time: 1.1 billion contributions, month by month"
+description: "How much do developers build on GitHub? Monthly commits, pull requests, reviews and private contributions recorded for 348,000 tracked developers since 2007. In 2026, their activity nearly doubled, and pull requests are outrunning reviews."
+publishedAt: "2026-12-12"
+updatedAt: "2026-12-12"
+dataset: github-activity
+---
+
+Commit History tracks the contribution history of about 348,000 GitHub
+developers. Added up, that sample has recorded **1.12 billion
+contributions**: 407 million public commits, 610 million private
+contributions, and tens of millions of pull requests, reviews, issues and new
+repositories. Here it is in one chart, month by month since late 2007.
+
+<GithubActivityChart metric="total" title="Everyone, combined" freshness />
+
+The curve does not bend gently. The running total passed one billion in April
+2026, and 42% of it was recorded since January 2024. The three busiest months
+on record are June, July and August 2026, and August alone added 30.3 million
+contributions, 2.4 times August 2025.
+
+## 2026 nearly doubled
+
+Comparing January to August of each year keeps the comparison fair, since
+the latest months are still filling in:
+
+| January–August | 2024 | 2025 | 2026 | Change vs. 2025 |
+| --- | ---: | ---: | ---: | ---: |
+| Public commits | 27.2M | 29.7M | 51.3M | +73% |
+| Private contributions | 44.5M | 65.0M | 125.4M | +93% |
+| Pull requests | 2.93M | 3.22M | 7.36M | +128% |
+| Issues | 1.01M | 1.06M | 2.27M | +115% |
+| Reviews | 2.78M | 2.87M | 3.67M | +28% |
+| New repositories | 0.99M | 1.07M | 1.38M | +29% |
+| **All contributions** | **79.4M** | **103.0M** | **191.3M** | **+86%** |
+
+The sample itself barely grew in that time: 336,000 of the tracked accounts
+existed in August 2025, and 346,000 in August 2026. So the jump is not
+simply more accounts being counted.
+
+## Pull requests are outrunning reviews
+
+For years, pull requests and reviews grew together. In the first eight months
+of 2020, tracked developers opened 1.17 pull requests for every review they
+left, and over the same months of 2025 it was 1.12. In 2026 it jumped to
+**2.01**: pull requests more than doubled while reviews grew by about a
+quarter.
+
+<GithubActivityChart metric="prs" />
+
+These totals can't tell us why, and they don't show whether the reviews were
+on the same pull requests. One untested guess is coding agents, which can
+open pull requests and issues much faster than people can review them.
+
+## Private contributions outnumber public commits
+
+Private contributions first passed public commits in November 2016, and have
+stayed ahead every month since May 2017. In 2026 they outnumber public
+commits about 2.4 to 1. GitHub only reports private contributions for
+developers who chose to show them on their profile, so this undercounts
+private work rather than overstating it.
+
+<GithubActivityChart metric="private" />
+
+## Milestones
+
+| Running total passed | Month |
+| --- | --- |
+| 100 million | March 2016 |
+| 250 million | May 2019 |
+| 500 million | July 2022 |
+| 750 million | October 2024 |
+| 1 billion | April 2026 |
+
+The first 500 million took nearly fifteen years. The next 500 million took
+less than four.
+
+## How this is measured
+
+- **Who's counted.** Every developer profile Commit History has built: people
+  someone looked up, plus the people they follow. That's a large sample, but
+  a skewed one, not a census of GitHub. It leans toward active, visible
+  developers and only includes accounts that still existed when they were
+  added, so treat early years as a floor.
+- **What's left out.** Organizations, so nobody's work is counted twice, and
+  profiles under review for forged activity. A single account backdating
+  commits can add millions to one month, so those are removed before summing.
+- **How current it is.** A month counts once it has closed and a developer's
+  numbers for it have been re-read from GitHub. The panel under the first
+  chart shows, for each recent month, the share of developers (whose account
+  existed by then) with final numbers. The charts run up to the last month
+  where every month so far is at 95% or more.
+
+The figures quoted in the text come from the snapshot of December 12, 2026,
+with data through August 2026. To explore each metric on its own, use the
+[interactive GitHub activity page](/-/github). For the people behind the
+numbers, see the [leaderboard](/).
